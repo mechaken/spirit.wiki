@@ -1,0 +1,48 @@
+@startuml spirit
+:Central:
+:Peripheral:
+rectangle モーターの基本設定 {
+    Central --> (回転方向 / デューティー比の設定)
+    Central --> (回転方向 / rpmの設定)
+    Central --> (最大rpm / 角度の設定)
+
+    (回転方向 / デューティー比の設定) -.> (モータの基本設定)
+    (回転方向 / rpmの設定)            -.> (モータの基本設定)
+    (最大rpm / 角度の設定)            -.> (モータの基本設定)
+
+    (モータの基本設定) --> Peripheral
+}
+
+
+rectangle モーターの初期設定 {
+    Central --> (FastDecayかSlowDecayかの設定)
+    Central --> (パルス周期の設定)
+    Central --> (Lite版か通常版かの設定)
+    Central --> (デューティ比の変化具合の設定)
+    Central --> (基本設定のデータの最大待ち時間)
+    Central --> (デバッグモードのON/OFF)
+    Central --> (リミットスイッチの利用の有無)
+
+    (FastDecayかSlowDecayかの設定)   -.> (モータの初期設定)
+    (パルス周期の設定)               -.> (モータの初期設定)
+    (Lite版か通常版かの設定)         -.> (モータの初期設定)
+    (デューティ比の変化具合の設定)   -.> (モータの初期設定)
+    (基本設定のデータの最大待ち時間) -.> (モータの初期設定)
+    (デバッグモードのON/OFF)         -.> (モータの初期設定)
+    (リミットスイッチの利用の有無)   -.> (モータの初期設定)
+
+    (モータの初期設定) --> Peripheral
+}
+
+Central              --> (コネクションの確立)
+(コネクションの確立) --> Peripheral
+
+rectangle 回路の動作 {
+    Peripheral --> (PWMとその他モーター用波形の出力)
+    Peripheral --> (LEDの出力)
+    Peripheral --> (DIPスイッチの読み取り)
+    Peripheral --> (リミットスイッチの読み取り)
+    Peripheral --> (エンコーダの読み取り)
+}
+
+@enduml
