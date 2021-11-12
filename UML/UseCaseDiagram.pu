@@ -1,4 +1,7 @@
 @startuml spirit
+
+skinparam dpi 300
+
 :Central:
 :Peripheral:
 rectangle モーターの基本設定 {
